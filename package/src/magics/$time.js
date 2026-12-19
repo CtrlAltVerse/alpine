@@ -23,22 +23,22 @@ const $time = () => ({
          amount = diff
          metric = 'seconds'
       } else if (diff < HOURS_IN_SECONDS && diff >= MINUTES_IN_SECONDS) {
-         amount = Math.round(diff / MINUTES_IN_SECONDS)
+         amount = Math.floor(diff / MINUTES_IN_SECONDS)
          metric = 'minutes'
       } else if (diff < DAYS_IN_SECONDS && diff >= HOURS_IN_SECONDS) {
-         amount = Math.round(diff / HOURS_IN_SECONDS)
+         amount = Math.floor(diff / HOURS_IN_SECONDS)
          metric = 'hours'
       } else if (diff < WEEKS_IN_SECONDS && diff >= DAYS_IN_SECONDS) {
-         amount = Math.round(diff / DAYS_IN_SECONDS)
+         amount = Math.floor(diff / DAYS_IN_SECONDS)
          metric = 'days'
       } else if (diff < MONTHS_IN_SECONDS && diff >= WEEKS_IN_SECONDS) {
-         amount = Math.round(diff / WEEKS_IN_SECONDS)
+         amount = Math.floor(diff / WEEKS_IN_SECONDS)
          metric = 'weeks'
       } else if (diff < YEARS_IN_SECONDS && diff >= MONTHS_IN_SECONDS) {
-         amount = Math.round(diff / MONTHS_IN_SECONDS)
+         amount = Math.floor(diff / MONTHS_IN_SECONDS)
          metric = 'months'
       } else {
-         amount = Math.round(diff / YEARS_IN_SECONDS)
+         amount = Math.floor(diff / YEARS_IN_SECONDS)
          metric = 'years'
       }
 
@@ -47,6 +47,7 @@ const $time = () => ({
       }
 
       return {
+         full: `${amount} ${metric}`,
          amount,
          metric,
       }
@@ -58,46 +59,41 @@ const $time = () => ({
       }
 
       switch (metric) {
-         case 'second':
-         case 'seconds':
-            amount = amount * 1000
-            break
-
          case 'minute':
          case 'minutes':
-            amount = amount * MINUTES_IN_SECONDS * 1000
+            amount = amount * MINUTES_IN_SECONDS
             break
 
          case 'hour':
          case 'hours':
-            amount = amount * HOURS_IN_SECONDS * 1000
+            amount = amount * HOURS_IN_SECONDS
             break
 
          case 'day':
          case 'days':
-            amount = amount * DAYS_IN_SECONDS * 1000
+            amount = amount * DAYS_IN_SECONDS
             break
 
          case 'week':
          case 'weeks':
-            amount = amount * WEEKS_IN_SECONDS * 1000
+            amount = amount * WEEKS_IN_SECONDS
             break
 
          case 'month':
          case 'months':
-            amount = amount * MONTHS_IN_SECONDS * 1000
+            amount = amount * MONTHS_IN_SECONDS
             break
 
          case 'year':
          case 'years':
-            amount = amount * YEARS_IN_SECONDS * 1000
+            amount = amount * YEARS_IN_SECONDS
             break
 
          default:
             break
       }
 
-      return from + amount
+      return from + (amount * 1000)
    },
 })
 

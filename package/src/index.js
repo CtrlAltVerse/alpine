@@ -9,6 +9,7 @@ import $is from './magics/$is'
 import $range from './magics/$range'
 import $rest from './magics/$rest'
 import $time from './magics/$time'
+import $normalize from './magics/$normalize'
 
 export default function (Alpine) {
    Alpine.directive('autosize', autosize)
@@ -30,6 +31,8 @@ export default function (Alpine) {
    Alpine.magic('rest', $rest)
 
    Alpine.magic('time', $time)
+
+   Alpine.magic('normalize', $normalize)
 
    Alpine.magic('width', () => window.outerWidth)
 

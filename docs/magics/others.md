@@ -1,12 +1,12 @@
 # Others magics
 
-## $width
+## $normalize
 
 ```ts
-$width
+$normalize‎(text: string): string
 ```
 
-Returns the current width of the window.
+Remove accents, special characters and lowercase the string.
 
 ## $height
 
@@ -15,3 +15,11 @@ $height
 ```
 
 Returns the current height of the window.
+
+## $width
+
+```ts
+$width
+```
+
+Returns the current width of the window.

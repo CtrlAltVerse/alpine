@@ -29,6 +29,7 @@ const magics = {
       { text: '$is', link: '/magics/$is' },
       { text: '$range', link: '/magics/$range' },
       { text: '$rest', link: '/magics/$rest' },
+      { text: '$time', link: '/magics/$time' },
       { text: 'Others', link: '/magics/others' },
    ],
 }
