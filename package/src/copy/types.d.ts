@@ -81,22 +81,8 @@ interface $do {
       action: cavAction[] | cavAction | cavActionName,
       target?: string,
       content?: any,
-      extra?: number | string
+      extra?: number | string,
    ): any | Promise<boolean>
-}
-
-type $range = (
-   stop: number | string,
-   start?: number | string,
-   step?: number
-) => number[] | string[]
-
-interface $rest {
-   get(path: string, body?: cavBasicObj): Promise<cavRestResponse>
-   post(path: string, body?: cavBasicObj): Promise<cavRestResponse>
-   put(path: string, body?: cavBasicObj): Promise<cavRestResponse>
-   patch(path: string, body?: cavBasicObj): Promise<cavRestResponse>
-   del(path: string, body?: cavBasicObj): Promise<cavRestResponse>
 }
 
 interface $get {
@@ -111,6 +97,27 @@ interface $is {
    mobile(userAgent?: string): boolean
    bot(userAgent?: string): boolean
    touch(): boolean
+}
+
+type $normalize = (text: string) => string
+
+type $range = (
+   stop: number | string,
+   start?: number | string,
+   step?: number,
+) => number[] | string[]
+
+interface $rest {
+   get(path: string, body?: cavBasicObj): Promise<cavRestResponse>
+   post(path: string, body?: cavBasicObj): Promise<cavRestResponse>
+   put(path: string, body?: cavBasicObj): Promise<cavRestResponse>
+   patch(path: string, body?: cavBasicObj): Promise<cavRestResponse>
+   del(path: string, body?: cavBasicObj): Promise<cavRestResponse>
+}
+
+interface $time {
+   diff(from: number | string, to?: number | string)
+   plus(from: number | string, amount: number, metric?: string)
 }
 
 /*
@@ -133,19 +140,23 @@ declare module 'alpinejs' {
    interface Alpine {
       $do: $do
       $get: $get
-      $height: number
       $is: $is
+      $normalize: $normalize
       $range: $range
       $rest: $rest
+      $time: $time
+      $height: number
       $width: number
    }
    interface Magics<T> {
       $do: $do
       $get: $get
-      $height: number
       $is: $is
+      $normalize: $normalize
       $range: $range
       $rest: $rest
+      $time: $time
+      $height: number
       $width: number
    }
 }
